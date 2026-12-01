@@ -1,8 +1,24 @@
 # DEBORAH Attendance Station — desktop app (Windows + macOS)
 
 The offline barcode attendance system, packaged as an installable desktop program (Electron).
-All attendance logic lives in `app/index.html`; `main.js` only provides the window, full-screen mode and automatic backups.
+All attendance logic lives in `index.html`; `main.js` only provides the window, full-screen mode and automatic backups.
 The same code runs on **Windows 10/11** and **macOS** (Intel and Apple Silicon).
+
+## Android (Capacitor)
+
+The Android project is generated in `android/`. Sync the web app and open Android Studio:
+
+```bash
+npm run mobile:android
+```
+
+Build a debug APK from the command line once the Android SDK is configured:
+
+```bash
+npm run mobile:apk
+```
+
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## 1. Get the installers — pick ONE route
 
@@ -62,15 +78,16 @@ Signing removes these warnings but needs paid certificates (Apple Developer Prog
 
 ## 5. Updating
 
-Replace `app/index.html` with the new version, raise `"version"` in `package.json`, and rebuild (Route A or B). Data is not touched by updates.
+Replace `index.html` with the new version, raise `"version"` in `package.json`, and rebuild (Route A or B). Data is not touched by updates.
 
 ## 6. Project layout
 
 ```
 main.js                  Electron main process (window, shortcuts, backups, hardening, macOS menu)
 backup.js                daily backup + rotation logic (unit-tested)
-app/index.html           the attendance system (single file, no internet needed)
-build/                   app icons (png for macOS/Linux, ico for Windows)
+index.html               the attendance system (single file, no internet needed)
+icon.png                 app icon for macOS/Linux
+icon.ico                 app icon for Windows
 test/                    npm test → backup logic + main-process wiring on Windows and macOS (mocked Electron)
 .github/workflows/       one-click build of both installers on GitHub
 ```

@@ -2,7 +2,7 @@
   "name": "deborah-attendance-station",
   "productName": "DEBORAH Attendance Station",
   "version": "1.0.0",
-  "description": "Offline barcode attendance station (Windows and macOS) with auto check-out and time limits",
+  "description": "Offline barcode attendance station for Windows, macOS, and Android",
   "main": "main.js",
   "author": "Your Name",
   "license": "UNLICENSED",
@@ -13,7 +13,10 @@
     "dist": "electron-builder",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "dist:linux": "electron-builder --linux",
+    "mobile:sync": "mkdir -p www && cp index.html www/index.html && npx cap sync android",
+    "mobile:android": "npm run mobile:sync && npx cap open android",
+    "mobile:apk": "npm run mobile:sync && cd android && ./gradlew assembleDebug"
   },
   "build": {
     "appId": "com.deborah.attendancestation",
@@ -21,8 +24,8 @@
     "files": [
       "main.js",
       "backup.js",
-      "app/**/*",
-      "build/icon.png"
+      "index.html",
+      "icon.png"
     ],
     "directories": {
       "output": "dist",
@@ -43,7 +46,7 @@
           ]
         }
       ],
-      "icon": "build/icon.ico"
+      "icon": "icon.ico"
     },
     "nsis": {
       "oneClick": false,
@@ -63,7 +66,7 @@
         }
       ],
       "category": "public.app-category.productivity",
-      "icon": "build/icon.png",
+      "icon": "icon.png",
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
       "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
@@ -73,10 +76,17 @@
         "AppImage"
       ],
       "category": "Office",
-      "icon": "build/icon.png"
+      "icon": "icon.png"
     },
     "portable": {
       "artifactName": "${productName}-Portable-${version}.${ext}"
     }
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
   }
 }
