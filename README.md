@@ -20,6 +20,10 @@ npm run mobile:apk
 
 The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
+## Build the APK on GitHub
+
+Open **Actions** → **Build Android APK** → **Run workflow**. The debug APK is available from the completed run as `deborah-attendance-debug-apk`.
+
 ## 1. Get the installers — pick ONE route
 
 ### Route A — GitHub builds both for you (no Mac needed)  ← recommended
