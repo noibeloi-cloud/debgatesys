@@ -50,13 +50,15 @@ let t = 0; const ok = (c, m) => { assert.ok(c, m); t++; };
 const key = (k, extra = {}) => { const ev = { prevented: false, preventDefault() { this.prevented = true; } }; winInstance.wc.h['before-input-event'](ev, { type: 'keyDown', key: k, ...extra }); return ev; };
 
 (async () => {
+  const realPlatform = Object.getOwnPropertyDescriptor(process, 'platform');
+  Object.defineProperty(process, 'platform', { value: 'linux' });
   require('../main.js');
   await new Promise(r => setImmediate(r));                         // let whenReady().then(createWindow) run
 
   ok(winInstance, 'window created on ready');
   const wp = winInstance.opts.webPreferences;
   ok(wp.contextIsolation === true && wp.nodeIntegration === false && wp.sandbox === true, 'secure webPreferences');
-  ok(/app[\\/]index\.html$/.test(winInstance.loaded), 'loads app/index.html: ' + winInstance.loaded);
+  ok(/index\.html$/.test(winInstance.loaded), 'loads index.html: ' + winInstance.loaded);
   ok(winInstance.opts.show === false, 'window hidden until ready');
   winInstance.once_['ready-to-show'](); ok(winInstance.shown, 'shown on ready-to-show');
   ok(calls.paths.userData === path.join(appData, 'deborah-attendance-station'), 'stable userData folder');
@@ -69,7 +71,7 @@ const key = (k, extra = {}) => { const ev = { prevented: false, preventDefault()
   let ev = { prevented: false, preventDefault() { this.prevented = true; } };
   winInstance.wc.h['will-navigate'](ev, 'https://example.com'); ok(ev.prevented, 'external navigation blocked');
   ev = { prevented: false, preventDefault() { this.prevented = true; } };
-  winInstance.wc.h['will-navigate'](ev, 'file:///x/app/index.html'); ok(!ev.prevented, 'local file navigation allowed');
+  winInstance.wc.h['will-navigate'](ev, 'file:///x/index.html'); ok(!ev.prevented, 'local file navigation allowed');
 
   // shortcuts
   ok(key('F11').prevented && winInstance.fs === true, 'F11 enters full screen'); key('F11'); ok(winInstance.fs === false, 'F11 toggles back');
@@ -96,7 +98,6 @@ const key = (k, extra = {}) => { const ev = { prevented: false, preventDefault()
   appHandlers['window-all-closed'](); ok(calls.quit === 1, 'quits when the window is closed (all platforms)');
 
   // ── macOS scenario: fresh load of main.js with platform = darwin
-  const realPlatform = Object.getOwnPropertyDescriptor(process, 'platform');
   Object.defineProperty(process, 'platform', { value: 'darwin' });
   delete require.cache[require.resolve('../main.js')];
   calls.menu = 'unset'; winInstance = null;

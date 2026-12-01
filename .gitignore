@@ -1,0 +1,99 @@
+{
+  "name": "deborah-attendance-station",
+  "productName": "DEBORAH Attendance Station",
+  "version": "1.0.0",
+  "description": "Offline barcode attendance station for Windows, macOS, and Android",
+  "main": "main.js",
+  "author": "Your Name",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/backup.test.js && node test/main.mock.test.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "mobile:sync": "mkdir -p www && cp index.html www/index.html && npx cap sync android",
+    "mobile:android": "npm run mobile:sync && npx cap open android",
+    "mobile:apk": "npm run mobile:sync && cd android && ./gradlew assembleDebug"
+  },
+  "build": {
+    "appId": "com.deborah.attendancestation",
+    "productName": "DEBORAH Attendance Station",
+    "files": [
+      "main.js",
+      "backup.js",
+      "index.html",
+      "icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "DEBORAH Attendance Station",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "icon.png",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}
+node_modules/
+dist/
+www/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

@@ -1,0 +1,6 @@
+{
+  "appId": "com.deborah.attendancestation",
+  "appName": "DEBORAH Attendance",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
