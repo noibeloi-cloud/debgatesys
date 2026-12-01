@@ -83,10 +83,10 @@
     }
   },
   "dependencies": {
-    "@capacitor/android": "^9.0.0",
-    "@capacitor/core": "^9.0.0"
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.0.0"
+    "@capacitor/cli": "^8.6.3"
   }
 }
