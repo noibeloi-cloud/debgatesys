@@ -4,6 +4,14 @@ The offline barcode attendance system, packaged as an installable desktop progra
 All attendance logic lives in `index.html`; `main.js` only provides the window, full-screen mode and automatic backups.
 The same code runs on **Windows 10/11** and **macOS** (Intel and Apple Silicon).
 
+## Prebuilt installers
+
+- macOS Intel DMG: `mac/DEBORAH Attendance Station-1.0.0-mac-x64.dmg`
+- macOS Apple Silicon DMG: `mac/DEBORAH Attendance Station-1.0.0-mac-arm64.dmg`
+- Android debug APK: `android/releases/DEBORAH-Attendance-Station-1.0.0-debug.apk`
+
+The DMG files use Git LFS. Install Git LFS before cloning or pulling if you need the full DMG files.
+
 ## Android (Capacitor)
 
 The Android project is generated in `android/`. Sync the web app and open Android Studio:
